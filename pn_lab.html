@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PN接合実験室</title><style>*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#edf2f6;color:#172d40;margin:0}header{background:#17344b;color:white;padding:18px}main{max-width:1050px;margin:auto;padding:14px}section{background:white;border:1px solid #ccd8e0;border-radius:12px;padding:15px;margin-bottom:12px}button,select{font:inherit;padding:10px;border:1px solid #a9bac8;border-radius:7px;background:white;color:inherit}button.active{background:#176b82;color:white}input[type=range]{width:100%;accent-color:#176b82}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}svg{width:100%;display:block}h1,h2,p{margin:0 0 10px}h2{font-size:19px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.metric{background:#edf4f7;padding:12px;border-radius:8px}.metric b{display:block;font-size:21px}small{color:#506779}label{display:block}button{touch-action:manipulation}#graphs{touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}#graphs:focus-visible{outline:3px solid #176b82;outline-offset:3px}</style><header><h1>PN接合実験室</h1>物理 × 半導体　Ver.1.4（電流の立ち上がりを強調）<nav aria-label="教材切替" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a href="index.html" style="display:inline-block;padding:9px 13px;border:1px solid #9db8ca;border-radius:7px;text-decoration:none;color:white;background:transparent">教材一覧</a><a href="breadboard.html" style="display:inline-block;padding:9px 13px;border:1px solid #9db8ca;border-radius:7px;text-decoration:none;color:white;background:transparent">直流回路</a><a href="pn_lab.html" aria-current="page" style="display:inline-block;padding:9px 13px;border:1px solid #9db8ca;border-radius:7px;text-decoration:none;color:#17344b;background:#ffffff">半導体・PN接合</a></nav></header><main><section><div class="row" id="tabs"></div></section><section id="lesson"><h2 id="lessonTitle"></h2><p id="lessonText"></p><svg id="lattice" viewBox="0 0 850 350"></svg><div class="row"><button id="back">◀ 1コマ戻る</button><button id="next">1コマ進む ▶</button><button id="auto">再生</button><button id="restart">初期化</button><label>速度 <select id="speed"><option value="1400">ゆっくり</option><option value="700">標準</option><option value="350">速い</option></select></label></div><p id="stepText" style="margin-top:12px"></p><small>結晶は二次元の模式図です。電子の位置・軌道・粒子数は実際のものとは異なります。</small></section><div id="junction" hidden><section><h2 id="jtitle"></h2><p id="jdesc"></p><div class="row"><button id="pn">P｜N</button><button id="np">N｜P</button><button id="join">接合する</button><button id="play">一時停止</button><button id="reset">初期化</button></div><div id="biasControls"><p style="margin-top:14px">印加電圧（P側 − N側）：<b id="vol"></b></p><input id="v" type="range" min="-2" max="2" step=".01" value="0"><div class="row"><button data-v="-2">逆方向 −2 V</button><button data-v="0">電圧なし</button><button data-v=".30">順方向 +0.30 V</button><button data-v=".45">+0.45 V</button><button data-v=".55">+0.55 V</button><button data-v=".65">順方向 +0.65 V</button><button data-v=".80">+0.80 V</button></div></div><div class="row"><button id="jback">1コマ戻る</button><button id="jstep">1コマ進む</button><label>速度 <select id="jspeed"><option value=".35">ゆっくり</option><option value="1" selected>標準</option><option value="2">速い</option></select></label></div></section><section id="circuitsection"><svg id="view" viewBox="0 0 850 490" aria-label="pn接合と電池の模式図"></svg><p><span style="color:#2166b5">● 電子（−）</span>　<span style="color:#c45a2e">破線の円：ホール（正孔）</span>　灰色：空乏層</p><p id="explain" style="margin-top:14px;font-weight:600"></p><small>教科書 p.281–282（図74）に沿った模式図。キャリアの熱運動と微小な逆方向電流は省略。粒子数・速度・空乏層の幅は定量的な値ではありません。緑の点は慣用電流を表す記号で、電子そのものではありません。点の密度は3 mAまでは電流にほぼ比例し、それ以上は表示上限となります。点の速度は一定の演出です。微小電流は数値のみ表示します。</small></section><section id="barriersection"><h2>なぜ順方向電圧で電流が増えるのか</h2><p>空乏層の固定イオンがつくる電場は、多数キャリアの接合面通過を妨げます。順方向電圧を加えると、その妨げが弱くなります。</p><div class="metrics" id="barMetrics"></div><svg id="barrier" viewBox="0 0 850 440" aria-label="空乏層の電場と電子のエネルギー障壁"></svg><p id="barExplain"></p><small>坂は電子の位置エネルギーを表す模式図で、実際の空間内の軌道ではありません。電子の運動エネルギーと障壁の比較は定性的なモデルです。内蔵電位0.75 V、素子の直列抵抗100 Ωを仮定。高注入・降伏は扱いません。</small></section><section id="ivsection"><h2>ダイオードの電流–電圧特性</h2><p>曲線上の橙色の点を左右にドラッグすると印加電圧を変更できます。グラフをタップしても移動します。</p><svg id="graphs" viewBox="0 0 850 260" tabindex="0" role="slider" aria-label="電流電圧特性の印加電圧" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="0"></svg><p id="current"></p><small>室温のシリコンダイオードの例示モデル（理想係数1.5、飽和電流1 nA、素子の直列抵抗100 Ω）。逆方向の降伏は扱いません。</small></section></div></main><script>
+const $=id=>document.getElementById(id);let lessonMode=0,step=0,timer=null,pn=true,joined=false,running=true,time=0,progress=0,last=performance.now(),prevV=0,trans=1;const v=$('v');
+const titles=['ケイ素の結晶','n型半導体','p型半導体','電子とホールの移動','pn接合と空乏層','順方向・逆方向','電位障壁'];
+const desc=['ケイ素は4個の価電子をもち、隣接する原子と電子対を共有します。','リンは価電子を5個もちます。4個は共有結合に使われ、余った電子はわずかなエネルギーで自由電子になります。','ホウ素は価電子を3個もちます。共有結合の電子が不足した部分がホール（正孔）です。','電場を右向きに加えた場合を考えます。電子は左へ移動し、ホールは右へ移動するように見えます。','接合面の近くで電子とホールが結合し、キャリアが少ない空乏層ができます。','電池の接続方向と電圧を変えて、キャリアの移動・空乏層・回路全体の電流を観察します。','順方向電圧によって空乏層の電場と電子のエネルギー障壁がどのように変化するかを観察します。'];
+function diode(V){let lo=-1e-9,hi=Math.max(0,V)/100+1e-9;for(let i=0;i<70;i++){let m=(lo+hi)/2;let f=m-1e-9*Math.expm1(Math.min(700,(V-100*m)/.03878));if(f>0)hi=m;else lo=m}return (lo+hi)/2}function visualLevel(I){return I<=0?0:Math.min(1,I/.003)}
+function markerCount(I,max){return Math.round(max*visualLevel(I))}
+function fmt(i){if(Math.abs(i)<1e-18)i=0;return Math.abs(i)>=1e-3?(i*1e3).toFixed(2)+' mA':Math.abs(i)>=1e-6?(i*1e6).toFixed(2)+' μA':(i*1e9).toFixed(2)+' nA'}function text(x,y,s,extra=''){return `<text x="${x}" y="${y}" text-anchor="middle" fill="#17344b" font-size="15" ${extra}>${s}</text>`}function arrow(x,y,u,w,c){let a=Math.atan2(w-y,u-x);return `<path d="M${x} ${y} L${u} ${w} m0 0 l${-10*Math.cos(a-.5)} ${-10*Math.sin(a-.5)} M${u} ${w} l${-10*Math.cos(a+.5)} ${-10*Math.sin(a+.5)}" stroke="${c}" stroke-width="2.5" fill="none"/>`}const maxStep=[1,2,2,6,0,0];
+function dot(x,y,c='#2166b5'){return `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="white">−</text>`}
+function vacant(x,y){return `<circle cx="${x}" cy="${y}" r="10" fill="white" stroke="#c45a2e" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="#c45a2e">+</text>`}
+function latticeDraw(){let m=lessonMode;let out='',msg='';if(m<3){const xs=[205,315,425,535,645],ys=[75,175,275];for(let j=0;j<3;j++)for(let i=0;i<5;i++){let x=xs[i],y=ys[j];if(i<4){out+=`<path d="M${x+23} ${y} H${x+87}" stroke="#a9b5bd" stroke-width="3"/>`;out+=dot(x+44,y)+((m===2&&j===1&&((i===2&&step===1)||(i===3&&step===2)))?vacant(x+66,y):dot(x+66,y));}if(j<2){out+=`<path d="M${x} ${y+23} V${y+77}" stroke="#a9b5bd" stroke-width="3"/>`+dot(x,y+40)+dot(x,y+60);}}
+for(let j=0;j<3;j++)for(let i=0;i<5;i++){let x=xs[i],y=ys[j],special=i===2&&j===1&&m!==0&&step>0;let label=special?(m===1?'P':'B'):'Si';out+=`<circle cx="${x}" cy="${y}" r="23" fill="${special?'#d9ebfa':'#e3e8ec'}" stroke="#718697" stroke-width="2"/>`+text(x,y+5,label,'font-weight="bold"');}
+if(m===0){msg=step?'各結合には2個の電子が共有されています。':'Si原子を結晶格子として並べた模式図です。';if(step)out+=`<rect x="355" y="158" width="46" height="34" rx="8" fill="none" stroke="#d18b25" stroke-width="3"/>`+text(370,143,'共有電子対');}
+if(m===1){if(step===1)out+=dot(452,150)+text(565,125,'余分な価電子');if(step===2)out+=dot(490,115)+arrow(450,150,485,120,'#2166b5')+text(425,210,'P⁺（固定）')+text(570,105,'伝導電子');msg=['Si結晶を観察します。','中央のSiをリンに置換。余分な価電子が1個あります。','電子が結合から離れると、リンは正の固定イオンになります。'][step];}
+if(m===2){if(step===2){out+=text(425,210,'B⁻（固定）')+arrow(579,175,491,175,'#2166b5');}msg=['Si結晶を観察します。','中央のSiをホウ素に置換。結合電子が1個不足します。','隣の結合の電子が空席を埋め、別の場所に正孔ができます。'][step];}
+}else{out+=text(425,35,'電場 →（電子に働く力は左向き）','font-weight="bold"');out+=arrow(110,65,740,65,'#75601e');let h=Math.min(6,step), ex=700-step*90;out+=text(425,105,'伝導電子：結合に束縛されず移動');out+=dot(ex,135);out+=text(425,190,'正孔：結合電子の空席');for(let i=0;i<7;i++){let x=155+i*90;out+=`<rect x="${x-35}" y="215" width="70" height="55" rx="8" fill="#f2f4f6" stroke="#bcc8d0"/>`+(i===h?vacant(x,242):dot(x,242));}if(h<6)out+=arrow(155+(h+1)*90,205,155+h*90,205,'#2166b5');out+=arrow(155,301,695,301,'#c45a2e')+text(425,329,'正孔の移動方向 →');msg=`${step}コマ目：電子が左の空席を埋めるたび、空席は右に1つ移動します。`;}
+$('lattice').innerHTML=out;$('stepText').textContent=msg;$('back').disabled=step===0;$('next').disabled=step>=maxStep[m];}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='再生'}
+
+function draw(){const V=lessonMode===4?0:Number(v.value), I=joined?diode(V):0, target=joined?Math.max(10,65*Math.sqrt(Math.max(.025,.75-V+100*I)/.75)):0, half=target*progress, d=pn?1:-1, X=x=>pn?x:850-x, C=425;let out='';
+function carrier(x,y,h){return h?vacant(X(x),y):dot(X(x),y)}
+function ar(x,y,u,w,c){return arrow(X(x),y,X(u),w,c)}
+const gap=joined?0:13;
+out+=`<rect x="${65+gap}" y="65" width="${360-2*gap}" height="240" rx="3" fill="${pn?'#fbe4d8':'#e0edff'}" stroke="#879aaa"/><rect x="${425+gap}" y="65" width="${360-2*gap}" height="240" rx="3" fill="${pn?'#e0edff':'#fbe4d8'}" stroke="#879aaa"/>`;
+if(joined)out+=`<rect x="${C-half}" y="65" width="${half*2}" height="240" fill="#9ba8b1" opacity=".4"/>`;
+out+=text(X(245),45,'p型半導体')+text(X(605),45,'n型半導体');
+for(let row=0;row<4;row++)for(let k=0;k<6;k++){let x=100+k*52,y=100+row*52;if(x<C-half-13){let shift=V<0&&joined?Math.min(1,trans)*Math.abs(V)/2*18:0;out+=carrier(x-shift,y,true)+carrier(850-x+shift,y,false);}}
+if(joined&&half>12){for(let k=0;k<7;k++){let x=C-half+9+k*18;if(x>=C-5)break;for(let y of [100,152,204,256]){out+=text(X(x),y,'−','fill="#98532f" font-weight="bold"')+text(X(850-x),y,'+','fill="#2166b5" font-weight="bold"');}}out+=text(C,83,'空乏層','font-size="13" font-weight="bold"');}
+// During initial formation, a pair of majority carriers approaches and disappears.
+if(joined&&progress<1&&lessonMode===4){let q=progress;for(let y of [145,235]){if(q<.9){out+=carrier(350+75*q/.9,y,true)+carrier(500-75*q/.9,y,false);}else out+=text(C,y,'結合','font-size="13"');}}
+if(lessonMode===5&&joined&&V>0){let strength=visualLevel(I);let count=markerCount(I,18);for(let j=0;j<count;j++){let q=(time*.65+j/count)%1,y=145+(j%3)*45;out+=carrier(78+347*q,y,true)+carrier(772-347*q,y,false);if(q>.91)out+=text(C,y-15,'結合','font-size="12"');}if(count>0){out+=ar(130,120,350,120,'#c45a2e')+ar(720,120,500,120,'#2166b5');out+=text(X(175),320,'ホールが生じる','font-size="14"')+text(X(675),320,'電子が供給される','font-size="14"');}}
+if(lessonMode===5&&joined&&V<0){let q=Math.min(1,trans);for(let j=0;j<3;j++){let y=135+j*55;out+=carrier(310-145*q,y,true)+carrier(540+145*q,y,false);}out+=ar(300,120,125,120,'#c45a2e')+ar(550,120,725,120,'#2166b5');out+=text(X(180),320,'ホールが負極側へ','font-size="14"')+text(X(670),320,'電子が正極側へ','font-size="14"');}
+if(lessonMode===5&&joined){let plusLeft=(V>0)===pn;
+ out+=`<path d="M65 185 H30 V380 H410 M440 380 H820 V185 H785" stroke="#344b5b" stroke-width="3" fill="none"/><rect x="54" y="65" width="11" height="240" fill="#83949e"/><rect x="785" y="65" width="11" height="240" fill="#83949e"/>`;
+ if(V===0)out+=`<path d="M410 380 H440" stroke="#344b5b" stroke-width="3"/>`+text(425,410,'0 V');
+ else out+=`<path d="M410 ${plusLeft?360:370} V${plusLeft?400:390} M440 ${plusLeft?370:360} V${plusLeft?390:400}" stroke="#344b5b" stroke-width="3"/>`+text(395,365,plusLeft?'＋':'−')+text(455,365,plusLeft?'−':'＋')+text(C,412,'電池 '+Math.abs(V).toFixed(2)+' V');
+ if(V!==0)out+=ar(V>0?300:550,345,V>0?550:300,345,'#927421')+text(C,335,'印加電圧による電場の向き（模式）','font-size="13"');
+ if(V>0&&markerCount(I,32)>0){
+ const level=visualLevel(I), rate=180, count=markerCount(I,32);
+ // One path from positive to negative terminal, including the semiconductor. All markers share the same phase and spacing.
+ const pts=[[410,380],[30,380],[30,185],[820,185],[820,380],[440,380]];let lengths=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1])),total=lengths.reduce((a,b)=>a+b,0);
+ const point=dist=>{let k=0;while(k<lengths.length-1&&dist>lengths[k]){dist-=lengths[k++]}let f=dist/lengths[k];return [pts[k][0]+f*(pts[k+1][0]-pts[k][0]),pts[k][1]+f*(pts[k+1][1]-pts[k][1])];};
+ out+=`<path d="M${X(410)} 380 H${X(30)} V185 H${X(820)} V380 H${X(440)}" stroke="#16804b" stroke-width="3" opacity=".35" fill="none"/>`;
+ for(let j=0;j<count;j++){let [px,py]=point((time*rate+j*total/count)%total);out+=`<circle cx="${X(px)}" cy="${py}" r="5.5" fill="#16804b" stroke="white" stroke-width="1.2"/>`;}
+ out+=ar(300,380,220,380,'#16804b')+ar(30,290,30,230,'#16804b')+ar(370,185,480,185,'#16804b')+ar(820,230,820,290,'#16804b')+ar(590,380,510,380,'#16804b');
+ out+=text(C,450,'緑：電流の向き（正極 → ダイオード → 負極）','fill="#16804b" font-weight="bold"')+text(C,474,'直列回路なので各部を流れる電流は同じ： '+fmt(I),'font-weight="bold"');
+ }else out+=text(C,450,V===0?'正味の電流は 0':'電流はほとんど流れない（微小電流の表示を省略）','font-weight="bold"');
+}
+
+$('view').innerHTML=out;$('vol').textContent=V.toFixed(2)+' V';$('explain').textContent=!joined?'接合前：それぞれの半導体にキャリアが存在します。':lessonMode===4?'接合面付近で電子とホールが結合し、キャリアの少ない空乏層が形成されます。':V>0&&markerCount(I,32)===0?'順方向：電位障壁は低下していますが、電流はまだ小さく、キャリアの移動は表示尺度以下です。電流値を確認しましょう。':V>0?'順方向：電子とホールは接合面に向かって移動し、結合します。p型側では電子が電池の正極へ移ることでホールが生じ、n型側には負極から電子が供給されます。電流が流れ続けます。':V<0?'逆方向：電子とホールは接合面から遠ざかる方向に移動します。空乏層が広がり、電流はほとんど流れません。':'電圧なし：空乏層が存在し、外部回路に正味の電流は流れません。';
+$('current').textContent='印加電圧 '+V.toFixed(2)+' V　／　電流 '+fmt(I)+'（p型→n型を正）';
+let gx=x=>65+(x+2)/4*720,gy=i=>210-i*8500,path='';for(let k=0;k<=100;k++){let x=-2+k*.04;path+=(k?'L':'M')+gx(x)+' '+gy(diode(x))+' ';}let g=`<path d="M65 25 V210 H785 M425 25 V225" stroke="#8296a5" fill="none"/><path d="${path}" stroke="#2166b5" stroke-width="3" fill="none"/><path d="M${gx(V)} ${gy(I)} V210" stroke="#c45a2e" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${gx(V)}" cy="${gy(I)}" r="12" fill="#c45a2e" opacity=".18"/><circle cx="${gx(V)}" cy="${gy(I)}" r="7" fill="#c45a2e" stroke="white" stroke-width="2"/>`;for(let k=0;k<=4;k++)g+=text(gx(k-2),245,(k-2)+' V');for(let k=0;k<=15;k+=5)g+=text(48,gy(k/1000)+4,k+'','font-size="12"');g+=text(80,18,'I (mA)','font-size="12"')+text(795,245,'V');$('graphs').innerHTML=g;$('graphs').setAttribute('aria-valuenow',V.toFixed(2));$('graphs').setAttribute('aria-valuetext',V.toFixed(2)+' V、'+fmt(I));if(lessonMode===6)drawBarrier(V,I,half);
+}
+
+const trajectoryCache=[];
+function drawBarrier(V,I,half){
+ const vj=V-100*I, B=Math.max(.025,.75-vj), W=Math.sqrt(B/.75), X=x=>pn?x:850-x, C=425;
+ const t=(x,y,str,extra='')=>text(X(x),y,str,extra), a=(x,y,u,w,c)=>arrow(X(x),y,X(u),w,c);
+ const metric=(name,value)=>`<div class="metric">${name}<b>${value}</b></div>`;
+ $('barMetrics').innerHTML=metric('外部印加電圧',V.toFixed(2)+' V')+metric('接合内部の電位差（近似）',B.toFixed(3)+' V')+metric('電子のエネルギー障壁',B.toFixed(3)+' eV')+metric('空乏層の幅（0 Vを1）',W.toFixed(2)+' 倍');
+ let o=t(425,22,'空乏層の電場：固定イオンによる電場の向きは n → p','font-weight="bold"');
+ let L=425-half,R=425+half;
+ o+=`<rect x="65" y="40" width="720" height="86" rx="6" fill="#f4f6f8"/><rect x="${L}" y="40" width="${2*half}" height="86" fill="#d3dce3"/>`;
+ for(let dx=9;dx<half;dx+=18){for(let y of [60,115])o+=t(C-dx,y,'−','fill="#a35c36"')+t(C+dx,y,'+','fill="#2166b5"');}
+ o+=t(145,60,'p型')+t(705,60,'n型');
+ let fl=Math.min(half*.9,65*W);o+=a(C+fl,85,C-fl,85,'#927421')+t(C,77,'接合部の電場','font-size="12" fill="#927421"');
+ o+=t(C,147,V>0?'順方向：電池は内部の電位差を小さくする':V<0?'逆方向：電池は内部の電位差を大きくする':'0 V：固定イオンによる内蔵電位が存在する','font-weight="bold"');
+ if(V!==0)o+=a(V>0?345:505,167,V>0?505:345,167,'#18834c')+t(425,187,'印加電圧による電場の向き（概念図）','font-size="12"');
+ const base=390, scale=62, top=base-B*scale;
+ const energy=x=>x>=R?0:x<=L?B:(()=>{let z=(R-x)/(R-L);return B*(z<.5?2*z*z:1-2*(1-z)*(1-z))})();
+ let path='';for(let x=65;x<=785;x+=3)path+=(x===65?'M':'L')+X(x)+' '+(base-energy(x)*scale)+' ';
+ o+=`<path d="M65 207 V400 H785" fill="none" stroke="#8193a2"/><path d="${path}" fill="none" stroke="#2166b5" stroke-width="3"/>`;
+ o+=text(425,204,'電子の位置エネルギー（eV）','font-weight="bold"');
+ for(let en of [0,1,2])o+=`<path d="M65 ${base-en*scale} H785" stroke="#aab8c1" stroke-dasharray="3 4"/>`+text(45,base-en*scale+4,en,'font-size="12"');
+ o+=t(145,422,'p型')+t(705,422,'n型')+t(425,422,'接合部');
+ o+=t(150,Math.max(220,top-10),'障壁 '+B.toFixed(3)+' eV','fill="#2166b5" font-weight="bold"');
+ // Illustrative electrons: fixed energy examples with identical energy across voltage changes.
+ const energies=[.12,.32,.62];
+ // Integrate travel time using speed proportional to sqrt(K-U). At a turning point
+ // the speed tends to zero; the return path is the time reversal of the approach.
+ energies.forEach((K,j)=>{
+  const reflected=K<=B;let turn=65;
+  if(reflected){let lo=L,hi=R;for(let k=0;k<40;k++){let mid=(lo+hi)/2;if(energy(mid)>=K)lo=mid;else hi=mid;}turn=hi;}
+  const key=[B,half,K].join(':');let tr=trajectoryCache[j];
+  if(!tr||tr.key!==key){let xs=[755],ts=[0],N=240;
+   for(let k=1;k<=N;k++){let f=k/N;let x=755+(turn-755)*(reflected?1-(1-f)*(1-f):f);let prev=xs[k-1],mid=(x+prev)/2;
+    let speed=260*Math.sqrt(Math.max(1e-10,K-energy(mid)));xs.push(x);ts.push(ts[k-1]+Math.abs(x-prev)/speed);}
+   tr={key,xs,ts,duration:ts[N]};trajectoryCache[j]=tr;
+  }
+  const duration=tr.duration,cycle=reflected?2*duration:duration;
+  let t0=((time+j*.7)%cycle+cycle)%cycle, returning=reflected&&t0>duration;
+  let tau=returning?cycle-t0:t0,lo=0,hi=tr.ts.length-1;
+  while(hi-lo>1){let mid=(lo+hi)>>1;if(tr.ts[mid]<=tau)lo=mid;else hi=mid;}
+  let f=(tau-tr.ts[lo])/(tr.ts[hi]-tr.ts[lo]||1),x=tr.xs[lo]+f*(tr.xs[hi]-tr.xs[lo]);
+  let y=base-energy(x)*scale-9;let color=['#2463a4','#387fc4','#69a3db'][j];
+  o+=`<circle cx="${X(x)}" cy="${y}" r="8" fill="${color}" stroke="white"/><text x="${X(x)}" y="${y+4}" text-anchor="middle" fill="white" font-size="12">−</text>`;
+ });
+ $('barrier').innerHTML=o;
+ $('barExplain').textContent='電子のエネルギーを例として 0.12、0.32、0.62 eV に固定して比較しています。電子は障壁を上るにつれて運動エネルギーを失い減速します。障壁に届かない電子は速度が0となる位置で折り返し、戻るときに加速します。障壁よりエネルギーが大きい電子は通過します。'+(V>0?'順方向電圧を増すと、同じエネルギーの電子でも通過できるようになります。':V<0?'逆方向では障壁が高くなり、通過できる電子が減ります。':'電圧なしでも障壁が存在します。実際の熱平衡では正味の電流は0です。');
+}
+
+function selectLesson(m){stop();lessonMode=m;step=0;document.querySelectorAll('[data-lesson]').forEach(b=>b.classList.toggle('active',+b.dataset.lesson===m));$('lesson').hidden=m>=4;$('junction').hidden=m<4;$('lessonTitle').textContent=(m+1)+'. '+titles[m];$('lessonText').textContent=desc[m];if(m<4){latticeDraw();return;} $('jtitle').textContent=(m+1)+'. '+titles[m];$('jdesc').textContent=desc[m];$('biasControls').hidden=m===4;$('ivsection').hidden=m===4;$('barriersection').hidden=m!==6;$('circuitsection').hidden=m===6;$('ivsection').hidden=m<5;$('join').hidden=m>=5;joined=m>=5;progress=joined?1:0;if(m===4)v.value=0;time=0;trans=1;running=true;$('play').textContent='一時停止';$('join').textContent='接合する';draw();}
+$('tabs').innerHTML=titles.map((t,i)=>`<button data-lesson="${i}">${i+1}. ${t}</button>`).join('');document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>selectLesson(+b.dataset.lesson));$('back').onclick=()=>{stop();step=Math.max(0,step-1);latticeDraw()};$('next').onclick=()=>{stop();step=Math.min(maxStep[lessonMode],step+1);latticeDraw()};$('restart').onclick=()=>{stop();step=0;latticeDraw()};$('auto').onclick=()=>{if(timer){stop();return}if(step>=maxStep[lessonMode])step=0;latticeDraw();$('auto').textContent='一時停止';timer=setInterval(()=>{step++;latticeDraw();if(step>=maxStep[lessonMode])stop()},Number($('speed').value))};
+function orient(p){pn=p;$('pn').classList.toggle('active',p);$('np').classList.toggle('active',!p);draw()}$('pn').onclick=()=>orient(true);$('np').onclick=()=>orient(false);$('join').onclick=()=>{joined=!joined;progress=0;$('join').textContent=joined?'接合前に戻す':'接合する';draw()};$('play').onclick=()=>{running=!running;$('play').textContent=running?'一時停止':'再生'};$('reset').onclick=()=>selectLesson(lessonMode);function changed(){trans=0;draw()}v.oninput=changed;
+const graph=$('graphs');let graphPointer=null;
+function graphVoltage(ev){const matrix=graph.getScreenCTM();if(!matrix)return;const pt=graph.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const x=pt.matrixTransform(matrix.inverse()).x;const voltage=Math.max(-2,Math.min(2,(x-65)/720*4-2));v.value=(Math.round(voltage*100)/100).toFixed(2);changed();}
+graph.addEventListener('pointerdown',ev=>{if(graphPointer!==null)return;ev.preventDefault();graphPointer=ev.pointerId;graph.setPointerCapture(ev.pointerId);graphVoltage(ev);});
+graph.addEventListener('pointermove',ev=>{if(ev.pointerId===graphPointer)graphVoltage(ev);});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])graph.addEventListener(type,ev=>{if(ev.pointerId===graphPointer)graphPointer=null;});
+graph.addEventListener('keydown',ev=>{let d=Number(v.value);if(ev.key==='ArrowRight'||ev.key==='ArrowUp')d+=.01;else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown')d-=.01;else if(ev.key==='Home')d=-2;else if(ev.key==='End')d=2;else return;ev.preventDefault();v.value=Math.max(-2,Math.min(2,d)).toFixed(2);changed();});document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v.value=b.dataset.v;changed()});function jstep(n){running=false;$('play').textContent='再生';time=Math.max(0,time+n*.25);progress=Math.max(0,Math.min(1,progress+n*.15));trans=Math.max(0,Math.min(1,trans+n*.15));draw()}$('jstep').onclick=()=>jstep(1);$('jback').onclick=()=>jstep(-1);function frame(now){let dt=Math.min(.06,(now-last)/1000)*Number($('jspeed').value);last=now;if(running&&lessonMode>=4){time+=dt;trans=Math.min(1,trans+dt*.7);if(joined)progress=Math.min(1,progress+dt*.6);draw()}requestAnimationFrame(frame)}selectLesson(0);$('pn').classList.add('active');requestAnimationFrame(frame);
+</script></html>
